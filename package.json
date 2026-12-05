@@ -1,0 +1,18 @@
+{
+  "name": "message-broker-producer-batch-sequence-validator",
+  "version": "1.0.0",
+  "description": "Validate simulated producer batch sequences, partial broker acceptance, whole-batch retries, epochs, and dedup windows.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.16.0"
+  },
+  "bin": {
+    "batch-sequence-validator": "src/cli.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo:partial": "node src/cli.js examples/partial-retry.json",
+    "demo:epoch": "node src/cli.js examples/epoch-switch.json --format text"
+  }
+}

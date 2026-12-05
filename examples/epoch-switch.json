@@ -1,0 +1,45 @@
+{
+  "producer": "producer-orders-02",
+  "epoch": 2,
+  "baseSequence": 50,
+  "records": [
+    { "id": "order-100", "value": "create order" },
+    { "id": "order-101", "value": "reserve inventory" },
+    { "id": "order-102", "value": "schedule delivery" }
+  ],
+  "brokerResponse": {
+    "ok": false,
+    "status": "partial",
+    "acceptedSequences": [50, 51],
+    "error": {
+      "code": "SIMULATED_WRITE_TIMEOUT",
+      "message": "Simulated partial append succeeded for 50 and 51 before timing out at 52.",
+      "retryable": true
+    }
+  },
+  "retry": {
+    "attempt": 2,
+    "reason": "The producer was reinitialized and received a new broker epoch; the new epoch starts at sequence 0.",
+    "epoch": 3,
+    "baseSequence": 0,
+    "records": [
+      { "id": "order-100", "value": "create order" },
+      { "id": "order-101", "value": "reserve inventory" },
+      { "id": "order-102", "value": "schedule delivery" }
+    ],
+    "brokerResponse": {
+      "ok": true,
+      "status": "success",
+      "acceptedSequences": [0, 1, 2],
+      "results": [
+        { "sequence": 0, "accepted": true, "offset": 900 },
+        { "sequence": 1, "accepted": true, "offset": 901 },
+        { "sequence": 2, "accepted": true, "offset": 902 }
+      ]
+    }
+  },
+  "dedupWindow": {
+    "capacity": 32,
+    "ttlMs": 120000
+  }
+}

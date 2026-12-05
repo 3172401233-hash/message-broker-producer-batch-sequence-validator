@@ -1,0 +1,58 @@
+{
+  "producer": "producer-orders-01",
+  "epoch": 4,
+  "baseSequence": 100,
+  "records": [
+    { "id": "order-001", "value": "create order" },
+    { "id": "order-002", "value": "pay order" },
+    { "id": "order-003", "value": "ship order" }
+  ],
+  "brokerResponse": {
+    "ok": false,
+    "status": "partial",
+    "acceptedSequences": [100, 101],
+    "error": {
+      "code": "BATCH_PARTIAL_ACCEPT",
+      "message": "Simulated broker appended sequence 100 and 101, then failed before sequence 102.",
+      "retryable": true
+    }
+  },
+  "retry": {
+    "attempt": 2,
+    "reason": "The client retried the entire batch after receiving the partial-accept error.",
+    "epoch": 4,
+    "baseSequence": 100,
+    "records": [
+      { "id": "order-001", "value": "create order" },
+      { "id": "order-002", "value": "pay order" },
+      { "id": "order-003", "value": "ship order" }
+    ],
+    "brokerResponse": {
+      "ok": false,
+      "status": "partial",
+      "acceptedSequences": [100, 101],
+      "results": [
+        { "sequence": 100, "accepted": true, "offset": 500 },
+        { "sequence": 101, "accepted": true, "offset": 501 },
+        {
+          "sequence": 102,
+          "accepted": false,
+          "error": {
+            "code": "SIMULATED_WRITE_TIMEOUT",
+            "message": "Simulated append timed out for sequence 102.",
+            "retryable": true
+          }
+        }
+      ],
+      "error": {
+        "code": "SIMULATED_WRITE_TIMEOUT",
+        "message": "Simulated append timed out for sequence 102.",
+        "retryable": true
+      }
+    }
+  },
+  "dedupWindow": {
+    "capacity": 32,
+    "ttlMs": 60000
+  }
+}
